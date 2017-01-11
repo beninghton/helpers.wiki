@@ -1,0 +1,7 @@
+CREATE DATABASE logs_nginx;
+CREATE USER pit WITH password '123';
+GRANT ALL privileges ON DATABASE logs_nginx TO pit;
+
+
+CREATE TABLE logs (id INTEGER PRIMARY KEY DEFAULT NEXTVAL('user_ids'), ip INTEGER, date TEXT, code INTEGER, bytes INTEGER);
+ALTER TABLE logs ALTER COLUMN ip TYPE TEXT;
